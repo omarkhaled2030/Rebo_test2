@@ -1,60 +1,68 @@
+void greetUser(String? name) {
+  if (name != null) {
+    print('Hello, $name!');
+  } else {
+    print('Hello, Guest!');
+  }
+}
+
+int calculateAge(int? birthYear) {
+  if (birthYear == null) {
+    return 0;
+  }
+  return 2026 - birthYear;
+}
 
 void main() {
-////task1///
-List<int> numbers=[10,20,30,40,60];
-for(int i=0;i<numbers.length;i++){
+  // task 1
+  List<String>? studentNames;
+  studentNames = ['Ahmed', 'Sara', 'Mahmoud', 'Mariam', 'Youssef'];
+  studentNames?.add('Nour');
+  studentNames?.remove('Mahmoud');
+  print('Number of students: ${studentNames?.length ?? 0}');
+  final firstStudent = (studentNames != null && studentNames.isNotEmpty)
+      ? studentNames.first
+      : null;
+  print('First student: ${firstStudent ?? "No students"}');
+  studentNames = null;
+  studentNames?.add('Omar');
+  print('Number of students when null: ${studentNames?.length ?? 0}');
+  print('First student when null: ${studentNames?.firstOrNull ?? "List is null"}');
 
-print(numbers[i]);
+  // task 2
+  Set<int>? uniqueNumbers;
+  uniqueNumbers = {10, 20, 30, 10, 40, 20};
+  print('Set values: $uniqueNumbers');
+  print('Contains 30: ${uniqueNumbers?.contains(30) ?? false}');
+  uniqueNumbers?.remove(20);
+  print('Set after removing 20: $uniqueNumbers');
+  uniqueNumbers = null;
+  print('Contains 30 when null: ${uniqueNumbers?.contains(30) ?? false}');
+  print('Set when null: ${uniqueNumbers ?? {}}');
 
-}
-///task2//
-List<int> Number=[10,20,30,40,50];
-int total=0;
-for(int i=0;i<Number.length;i++){
- total+=Number[i];
- }
-print(total);
+  // task 3
+  Map<String, double>? productPrices;
+  productPrices = {
+    'Laptop': 1200.0,
+    'Mouse': 25.5,
+    'Keyboard': 75.0,
+  };
+  print('Products: ${productPrices?.keys.toList() ?? []}');
+  print('Laptop price: ${productPrices?['Laptop'] ?? 0.0}');
+  final missingProductPrice = productPrices?['Monitor'] ?? 0.0;
+  print('Monitor price: $missingProductPrice');
+  productPrices = null;
+  print('Laptop price when map is null: ${productPrices?['Laptop'] ?? 0.0}');
 
-///task3///
+  // task 4
+  greetUser('Ahmed');
+  greetUser('Sara');
+  greetUser(null);
 
-List<int>n=[3,8,12,7,5,10,15,20];
-int even=0;
-for(int a=0;a<n.length;a++){
-if(n[a]%2==0){
-even=n[a];
-print("even number$even");
-}
-}
-///task4///
-List<int>numb=[12,45,7,89,23,56];
-int largest=numb[3];
-for(int x=0;x<numb.length;x++){
-if(x>largest){
-  largest=x;
-}
+  // task 5
+  print(calculateAge(2000));
+  print(calculateAge(1995));
+  print(calculateAge(null));
 
-}
-print("largest number: $largest");
-  /////task5////
-List<int> nun= [-5,10,-3,20,0,15,-8];
-List<int> postiv=[];
-for(int i=0;i<nun.length;i++){
-if(nun[i]>0){
-postiv.add(nun[i]);
   
-print("postive number: ${nun[i]}");
-}
-}
-///task6///
-
-List<int> numbes= [10, 25, 30, 10, 45, 10, 50];
-int target = 10;
-for(int i=0;i<numbes.length;i++){
-if(numbes[i]==target){
-print("target number$target");
-}
-
-}
-
-
- }
+                                           }
